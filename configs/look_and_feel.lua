@@ -1,3 +1,5 @@
+local colors = require("configs.colors")
+
 -- Core visual settings and layouts
 hl.config({
     general = {
@@ -9,22 +11,22 @@ hl.config({
         layout           = "dwindle",
 
         col = {
-            active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = { colors.accent1, colors.accent2 }, angle = 45 },
+            inactive_border = colors.muted,
         },
     },
 
     decoration = {
-        rounding         = 10,
+        rounding         = 4,
         rounding_power   = 2,
         active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+        inactive_opacity = 0.96,
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 12,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = colors.accent2,
         },
 
         blur = {
@@ -52,8 +54,8 @@ hl.config({
     },
 
     misc = {
-        force_default_wallpaper = -1,
-        disable_hyprland_logo   = false,
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
     },
 
     layers = {

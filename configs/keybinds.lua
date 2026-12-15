@@ -30,8 +30,8 @@ hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("hyprctl dispatch workspaceop
 hl.bind(mainMod .. " + ALT + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'Clipboard' | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
-hl.bind("ALT + Tab",         hl.dsp.focus({ direction = "next" }), { repeating = true })
-hl.bind("ALT + SHIFT + Tab", hl.dsp.focus({ direction = "prev" }), { repeating = true })
+hl.bind("ALT + Tab",         hl.dsp.focus({ direction = "right" }), { repeating = true })
+hl.bind("ALT + SHIFT + Tab", hl.dsp.focus({ direction = "left" }), { repeating = true })
 
 -- Fullscreen binds (0 = true fullscreen, 1 = maximized with bar/gaps)
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = 0 }))
