@@ -1,0 +1,66 @@
+
+# --- ULTRAKILL Red & Black Aesthetic ---
+general {
+    gaps_in = 4
+    gaps_out = 8
+    border_size = 2
+    col.active_border = rgba(ff1a1aff) rgba(8b0000ff) 45deg
+    col.inactive_border = rgba(1a1a1aff)
+}
+
+decoration {
+    rounding = 2
+    shadow {
+        enabled = true
+        range = 12
+        render_power = 3
+        color = rgba(ff000044)
+    }
+}
+
+# --- Autostart Core Daemons ---
+exec-once = waybar
+exec-once = swww-daemon
+exec-once = dunst
+exec-once = /usr/lib/polkit-kde-authentication-agent-1
+exec-once = wl-paste --type text --watch cliphist store
+
+# --- Core Keybinds ---
+bind = SUPER, D, exec, rofi -show drun
+bindel = , XF86AudioRaiseVolume, exec, pamixer -i 5
+bindel = , XF86AudioLowerVolume, exec, pamixer -d 5
+bindl = , XF86AudioMute, exec, pamixer -t
+bind = , Print, exec, grim -g "$(slurp)" - | wl-copy
+
+# --- ULTRAKILL Red & Black Aesthetic ---
+general {
+    gaps_in = 4
+    gaps_out = 8
+    border_size = 2
+    col.active_border = rgba(ff1a1aff) rgba(8b0000ff) 45deg
+    col.inactive_border = rgba(1a1a1aff)
+}
+
+decoration {
+    rounding = 2
+    shadow {
+        enabled = true
+        range = 12
+        render_power = 3
+        color = rgba(ff000044)
+    }
+}
+
+# --- Autostart Core Daemons ---
+exec-once = waybar
+exec-once = swww-daemon
+exec-once = dunst
+exec-once = /usr/lib/polkit-kde-authentication-agent-1
+exec-once = wl-paste --type text --watch cliphist store
+
+# --- Core Keybinds ---
+bind = SUPER, D, exec, rofi -show drun
+bindel = , XF86AudioRaiseVolume, exec, pamixer -i 5
+bindel = , XF86AudioLowerVolume, exec, pamixer -d 5
+bindl = , XF86AudioMute, exec, pamixer -t
+bind = , Print, exec, grim -g "$(slurp)" - | wl-copy
