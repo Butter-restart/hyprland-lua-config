@@ -11,13 +11,13 @@ hl.config({
         layout           = "dwindle",
 
         col = {
-            active_border   = { colors = { colors.accent1, colors.accent2 }, angle = 45 },
-            inactive_border = colors.muted,
+            active_border   = "rgba(dc2626ff)",
+            inactive_border = "rgba(27272acc)",
         },
     },
 
     decoration = {
-        rounding         = 4,
+        rounding         = 7,
         rounding_power   = 2,
         active_opacity   = 1.0,
         inactive_opacity = 0.96,
@@ -26,7 +26,7 @@ hl.config({
             enabled      = true,
             range        = 12,
             render_power = 3,
-            color        = colors.accent2,
+            color        = "rgba(18181bee)",
         },
 
         blur = {
