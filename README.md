@@ -1,6 +1,6 @@
 # ALRRRIGGGGTTT!!! MR. HYPRLAND!!
 
-so I cooked up a "modular" Hyprland config in pure Lua (`hyprland.lua` + `configs/`), went full ULTRAKILL blood-red and pitch-black because red makes the PC run faster (trust), and split everything into separate files so my config doesn't explode like a C4 on a golf cart.
+"modular" Hyprland config in pure Lua (`hyprland.lua` + `configs/`), went full ULTRAKILL blood-red and pitch-black, and split everything into separate files 
 
 ## Peeeewop
 
@@ -11,7 +11,7 @@ LOOK AT THAT ABSOLUTE BEAUTY!! Took a bit of yelling at Lua syntax and `hyprctl 
 ## WHAT YOU NEED FIRST (system & pre-install requirements)
 
 - **OS:** Arch Linux (or any Arch-based distro on Wayland—if you're on Windows, why do you exist)
-- **Hyprland:** Needs a recent Hyprland version that supports the Lua config API (`0.57+` / Lua stubs in `/usr/share/hypr/stubs/`)
+- **Hyprland:** Needs a recent Hyprland version that supports the Lua config API 
 - **Nerd Font:** Install a Nerd Font (`ttf-jetbrains-mono-nerd` or similar) or your Waybar and Rofi icons will turn into mystery boxes
 
 Grab all the packages this config calls before you run it, otherwise half your keybinds will do literally nothing:
@@ -60,3 +60,4 @@ hyprctl reload
 - Essential binds so you don't get soft-locked in your own desktop: `SUPER + Q` opens Kitty, `SUPER + R` opens Rofi, `SUPER + C` closes the active window, and `SUPER + M` exits Hyprland.
 - Do NOT press `SUPER + SHIFT + X` unless you mean it—that's focuslock, it disables your other keybinds until you press `SUPER + SHIFT + X` again.
 - If you edit a `.lua` file and break everything, run `hyprctl configerrors` in Kitty and it'll snitch on the exact line you messed up.
+- istg you break your config files its not on me geng :)
