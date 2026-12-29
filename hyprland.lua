@@ -43,3 +43,9 @@ load_module("configs.look_and_feel", true)
 load_module("configs.input", true)
 load_module("configs.keybinds", true)
 load_module("configs.rules", true)
+
+load_module("configs.glitch", false)
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("python3 $HOME/.config/hypr/scripts/glitchpet.py")
+end)

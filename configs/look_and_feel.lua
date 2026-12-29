@@ -4,21 +4,21 @@ local colors = require("configs.colors")
 hl.config({
     general = {
         gaps_in          = 5,
-        gaps_out         = 20,
+        gaps_out         = 12,
         border_size      = 2,
-        resize_on_border = false,
+        resize_on_border = true,
         allow_tearing    = false,
-        layout           = "dwindle",
+        layout           = "master",
 
         col = {
-            active_border   = "rgba(dc2626ff)",
+            active_border = { colors = { "rgba(dc2626ff)", "rgba(f59e0bff)" }, angle = 45 },
             inactive_border = "rgba(27272acc)",
         },
     },
 
     decoration = {
-        rounding         = 7,
-        rounding_power   = 2,
+        rounding = 2,
+        rounding_power = 2,
         active_opacity   = 1.0,
         inactive_opacity = 0.96,
 
@@ -26,13 +26,13 @@ hl.config({
             enabled      = true,
             range        = 12,
             render_power = 3,
-            color        = "rgba(18181bee)",
+            color        = "rgba(dc262633)",
         },
 
         blur = {
             enabled  = true,
-            size     = 3,
-            passes   = 1,
+            size = 6,
+            passes = 3,
             vibrancy = 0.1696,
         },
     },
@@ -85,7 +85,12 @@ hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "e
 hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slide" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick" })
+
+-- rice: blur bar and launcher
+for _, name in ipairs({ "waybar", "rofi" }) do
+    hl.layer_rule({ name = "blur-" .. name, match = { namespace = "^" .. name .. "$" }, blur = true, ignore_alpha = 0.2 })
+end

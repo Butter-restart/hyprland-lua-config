@@ -1,0 +1,139 @@
+configuration {
+    modi:                "drun,run,window";
+    show-icons:          true;
+    icon-theme:          "Papirus-Dark";
+    display-drun:        "TERMINAL // EXEC";
+    display-run:         "SHELL";
+    display-window:      "PROCESSES";
+    drun-display-format: "{name}";
+    disable-history:     false;
+    sidebar-mode:        true;
+    font:                "JetBrainsMono Nerd Font Bold 11";
+}
+
+* {
+    bg:          rgba(9, 9, 11, 0.97);
+    bg-header:   #111113;
+    bg-alt:      #18181b;
+    red:         #dc2626;
+    red-bright:  #ef4444;
+    red-dim:     #7f1d1d;
+    fg:          #f4f4f5;
+    fg-muted:    #71717a;
+    border-col:  #27272a;
+}
+
+window {
+    transparency:     "real";
+    width:            640px;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @red;
+    border-radius:    0px;
+    padding:          0px;
+}
+
+mainbox {
+    background-color: transparent;
+    children:         [ inputbar, listview, mode-switcher ];
+    spacing:          0px;
+}
+
+inputbar {
+    background-color: @bg-header;
+    border:           0px 0px 2px 0px;
+    border-color:     @red;
+    padding:          16px 18px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    background-color: @red;
+    text-color:       #09090b;
+    padding:          4px 10px;
+    margin:           0px 14px 0px 0px;
+}
+
+entry {
+    background-color:  transparent;
+    text-color:        @fg;
+    placeholder:       "ENTER COMMAND...";
+    placeholder-color: @fg-muted;
+    vertical-align:    0.5;
+}
+
+listview {
+    lines:            8;
+    columns:          1;
+    fixed-height:     true;
+    scrollbar:        false;
+    background-color: transparent;
+    padding:          12px;
+    spacing:          4px;
+}
+
+element {
+    padding:          10px 14px;
+    background-color: transparent;
+    text-color:       @fg;
+    border:           0px 0px 0px 3px;
+    border-color:     transparent;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       #d4d4d8;
+}
+
+element alternate.normal {
+    background-color: rgba(24, 24, 27, 0.35);
+    text-color:       #d4d4d8;
+}
+
+element selected.normal {
+    background-color: @red;
+    text-color:       #ffffff;
+    border:           0px 0px 0px 4px;
+    border-color:     #fecaca;
+}
+
+element-icon {
+    size:             22px;
+    margin:           0px 14px 0px 0px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+mode-switcher {
+    background-color: @bg-header;
+    border:           1px 0px 0px 0px;
+    border-color:     @border-col;
+    padding:          8px 12px;
+    spacing:          8px;
+}
+
+button {
+    padding:          6px 12px;
+    background-color: @bg-alt;
+    text-color:       @fg-muted;
+    border:           1px;
+    border-color:     @border-col;
+}
+
+button selected {
+    background-color: @red-dim;
+    text-color:       #ffffff;
+    border:           1px;
+    border-color:     @red;
+}
+
+/* rice: launcher */
+window   { width: 760px; border-radius: 2px; }
+listview { columns: 2; lines: 7; spacing: 8px; padding: 16px; }
+element  { padding: 12px 14px; }
+element-icon { size: 28px; }

@@ -1,0 +1,23 @@
+[global]
+    font = JetBrainsMono Nerd Font 10
+    width = 340
+    origin = top-right
+    frame_width = 2
+    corner_radius = 2
+    padding = 14
+    horizontal_padding = 16
+    gap_size = 8
+    format = "<b>// %s</b>\n%b"
+[urgency_low]
+    background = "#0a0a0ce6"
+    foreground = "#a1a1aa"
+    frame_color = "#27272a"
+[urgency_normal]
+    background = "#0a0a0ce6"
+    foreground = "#f4f4f5"
+    frame_color = "#dc2626"
+[urgency_critical]
+    background = "#450a0af2"
+    foreground = "#ffffff"
+    frame_color = "#f59e0b"
+    timeout = 0
