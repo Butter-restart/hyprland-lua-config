@@ -1,63 +1,84 @@
-# ALRRRIGGGGTTT!!! MR. HYPRLAND!!
+# ALRRRIGGGGTTT!!!
 
-"modular" Hyprland config in pure Lua (`hyprland.lua` + `configs/`), went full ULTRAKILL blood-red and pitch-black, and split everything into separate files 
+Blood-red. Pitch-black. Pure Lua. A desktop that looks like it crawled out of a cursed VHS tape at 3 AM. Your screen rips itself apart when you switch workspaces, your bar has a nervous twitch, and a little red gremlin lives here now, rent free. Nobody invited him. He will not leave.
 
-## Peeeewop
+## Peeeewop (aka what crimes were committed)
 
-LOOK AT THAT ABSOLUTE BEAUTY!! Took a bit of yelling at Lua syntax and `hyprctl configerrors`, but the borders, keybinds, brightness/volume keys, clipboard history, and `swww` wallpaper all actually work now.
+- **Glitch effects:** RGB-split screen flash on workspace switches, window open/close/move, launcher and notifications
+- **Rotating red-to-amber borders** and bouncy, snappy animations
+- **Waybar** with a live Cava sound visualiser, now playing, and text that freaks out when you hover it
+- **Bit**, the desktop pet. Left-click him and he glitches. Right-click and he's GONE
+- **Themed everything:** Rofi, Dunst, Kitty, Hyprlock and a power menu that asks before it nukes your session
 
-*(finna drop a ss later)*
+> **HOLD UP:** hit `Super + G` to turn of the glitchin. It comes back after a reload, so to kill it for good, delete the `load_module("configs.glitch", false)` line in `hyprland.lua`.
 
-## WHAT YOU NEED FIRST (system & pre-install requirements)
+## FEED THE BEAST
 
-- **OS:** Arch Linux (or any Arch-based distro on Wayland—if you're on Windows, why do you exist)
-- **Hyprland:** Needs a recent Hyprland version that supports the Lua config API 
-- **Nerd Font:** Install a Nerd Font (`ttf-jetbrains-mono-nerd` or similar) or your Waybar and Rofi icons will turn into mystery boxes
-
-Grab all the packages this config calls before you run it, otherwise half your keybinds will do literally nothing:
-
-```bash
-sudo pacman -S --needed hyprland kitty waybar swww dunst rofi-wayland brightnessctl wireplumber grim slurp wl-clipboard cliphist hyprpicker hyprlock nautilus firefox pavucontrol blueman network-manager-applet
-```
-
-## LETS GET ER GOOOINNNN
-
-Warning: Don’t blindly yeet these dots over your existing setup unless you know what you're doing. Back up your old `~/.config/hypr` first. Use at your own risk!
-
-If you don't have `~/.config/hypr` yet (peasant) or wanna save your current config before we blow it up:
+- **OS:** Arch Linux (or Arch-based)
+- **Hyprland:** new enough for the Lua config
+- Anddddd everything below,
 
 ```bash
-mv ~/.config/hypr ~/.config/hypr.bak 2>/dev/null || true
+sudo pacman -S --needed hyprland hypridle hyprlock hyprpicker kitty waybar rofi dunst libnotify awww \
+  grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber cava nautilus firefox \
+  pavucontrol blueman network-manager-applet ttf-jetbrains-mono-nerd papirus-icon-theme \
+  python-gobject python-cairo gtk3 gtk-layer-shell
 ```
 
-Clone the repo straight into `~/.config/hypr`:
+## LETS GET ER GOOOINNNN 
+
+**Warning:** don't blindly yeet these over your setup. This backs up your whole `~/.config` first, because future you is gonna come crawling back
 
 ```bash
-git clone [https://github.com/Butter-restart/hyprland-lua-config.git](https://github.com/Butter-restart/hyprland-lua-config.git) ~/.config/hypr
+cp -a ~/.config ~/.config.bak
+mv ~/.config/hypr ~/.config/hypr.old 2>/dev/null || true
+git clone https://github.com/Butter-restart/hyprland-lua-config.git ~/.config/hypr
+cp -r ~/.config/hypr/extras/. ~/.config/
 ```
 
-Drop your wallpaper at `/home/nigle/Pictures/wallpaper/wallpaper.jpg` (or swap the path in `~/.config/hypr/configs/autostart.lua` so it's not looking for my folder like an idiot), then reload Hyprland:
+The `extras/` folder holds Waybar, Rofi, Dunst and Kitty. It **overwrites** files with the same names.
+
+### Stop living in MY house
+
+Some files point at MY home folder. You're not me. Tragic, I know. Swap in yours:
 
 ```bash
-hyprctl reload
+grep -rl '/home/nigle' ~/.config/hypr ~/.config/waybar | xargs -r sed -i "s|/home/nigle|$HOME|g"
 ```
 
-## HOW IT'S SPLIT UP
+Then drop a wallpaper at `~/Pictures/wallpaper/wallpaper.jpg`, log out, and log back in. If it works, you're a genius. If it doesn't, idk trouble shoot it yourself
 
-- `hyprland.lua` — the mastermind; sets default apps (`kitty`, `rofi`, `firefox`, `nautilus`) and loads all the modules
-- `configs/colors.lua` — the ULTRAKILL blood-red and black RGBA palette
-- `configs/look_and_feel.lua` — gaps, rounding, blur, shadows, smooth animations, and red active borders
-- `configs/monitors.lua` — monitor scaling (`1` by default) and cursor behavior
-- `configs/input.lua` — general layout and visual overrides
-- `configs/keybinds.lua` — `SUPER` shortcuts, workspaces `1-10`, scratchpad (`SUPER + S`), brightness/volume keys, and focuslock (`SUPER + SHIFT + X`)
-- `configs/autostart.lua` — spawns `waybar`, `dunst`, `cliphist`, and `swww-daemon` + wallpaper on startup
-- `configs/rules.lua` — window rules and XWayland drag fixes
+## Keybinds
 
-## notes / things to keep in mind
+| Keys | What happens |
+|---|---|
+| `Super + Q` | Terminal |
+| `Super + E` | Files |
+| `Super + B` | Browser |
+| `Super + R` | Launcher |
+| `Super + C` | Close window |
+| `Super + L` | Lock |
+| `Super + Escape` | Power menu |
+| `Super + Shift + E` | Exit Hyprland |
+| `Super + G` | Glitch flash on/off |
+| `Super + V` | Float window |
+| `Super + Alt + V` | Clipboard history |
+| `Super + F` / `Super + Shift + F` | Fullscreen / maximize |
+| `Super + J` | Rotate master layout |
+| `Super + M` | Swap with master |
+| `Super + 1`–`0` | Switch workspace (add `Shift` to move a window) |
+| `Super + S` / `Super + Shift + S` | Scratchpad / send to scratchpad |
+| `Super + Shift + X` | Focus lock |
+| `Print` / `Shift + Print` | Screenshot area / full screen |
+| `Super + Shift + C` | Color picker |
 
-- `configs/autostart.lua` has `/home/nigle/Pictures/wallpaper/wallpaper.jpg` hardcoded right now—change `nigle` to your actual username or `swww` will just sit there staring at a blank screen.
-- `configs/monitors.lua` defaults to `scale = 1` (`preferred` mode). Run `hyprctl monitors` if you need to change your display name (`eDP-1`, `HDMI-A-1`, etc.) or refresh rate.
-- Essential binds so you don't get soft-locked in your own desktop: `SUPER + Q` opens Kitty, `SUPER + R` opens Rofi, `SUPER + C` closes the active window, and `SUPER + M` exits Hyprland.
-- Do NOT press `SUPER + SHIFT + X` unless you mean it—that's focuslock, it disables your other keybinds until you press `SUPER + SHIFT + X` again.
-- If you edit a `.lua` file and break everything, run `hyprctl configerrors` in Kitty and it'll snitch on the exact line you messed up.
-- istg you break your config files its not on me geng :)
+## WHEN (not if) IT BLOWS UP
+
+- Run `hyprctl configerrors` and READ IT. With your eyes.
+- Bar gone? Run `waybar` in a terminal. It folds instantly and snitches on itself.
+- Gremlin escaped? Summon him with `python3 ~/.config/hypr/scripts/glitchpet.py`.
+- Battery dying a slow, dramatic death? That's the spinning border. Delete the `borderangle` line in `configs/glitch.lua`.
+
+*(ss coming soon, I SWEAR)*
+
+Use at your own risk. If your PC starts tweakin, that's a feature.
